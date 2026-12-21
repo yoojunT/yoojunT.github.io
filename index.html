@@ -1093,8 +1093,59 @@
         applyTheme(next);
       });
     })();
+    
   </script>
+  <!-- Google Analytics Additional Tracking -->
+  <script>
+    // Navigation tab clicks
+    document.querySelectorAll('[data-nav-link]').forEach(button => {
+      button.addEventListener('click', function () {
+        const tabName = this.textContent.trim().toLowerCase();
 
+        gtag('event', 'click_' + tabName);
+      });
+    });
+
+    // Research project clicks
+    document.querySelectorAll('.project-item .openModal').forEach(link => {
+      link.addEventListener('click', function () {
+        const projectName = this.querySelector('.project-title')
+                                .textContent.trim();
+
+        gtag('event', 'research_project_click', {
+          project_name: projectName
+        });
+      });
+    });
+
+    // Publication link clicks
+    document.querySelectorAll('.publication-text a').forEach(link => {
+      link.addEventListener('click', function () {
+        gtag('event', 'publication_link_click');
+      });
+    });
+
+    // Email clicks
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+      link.addEventListener('click', function () {
+        gtag('event', 'email_click');
+      });
+    });
+
+    // Google Scholar clicks
+    document.querySelectorAll('a[href*="scholar.google.com"]').forEach(link => {
+      link.addEventListener('click', function () {
+        gtag('event', 'google_scholar_click');
+      });
+    });
+
+    // LinkedIn clicks
+    document.querySelectorAll('a[href*="linkedin.com/in/yoojun-kim"]').forEach(link => {
+      link.addEventListener('click', function () {
+        gtag('event', 'linkedin_click');
+      });
+    });
+  </script>
 </body>
 
 </html>
